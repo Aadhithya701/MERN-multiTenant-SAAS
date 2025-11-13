@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: MultiTenant-SaaS-MERN
+    env: node
+    plan: free
+    buildCommand: npm ci --legacy-peer-deps && npm run build:dev || true
+    startCommand: node app.js
+    envVars:
+      - key: MONGODB_URI
+        value: $MONGODB_URI
+      - key: MONGODB_LOGS_URI
+        value: $MONGODB_LOGS_URI
+      - key: SESSION_SECRET
+        value: $SESSION_SECRET
+      - key: OPENAI_API_KEY
+        value: $OPENAI_API_KEY
